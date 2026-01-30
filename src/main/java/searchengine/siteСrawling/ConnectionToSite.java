@@ -61,45 +61,6 @@ public class ConnectionToSite {
         this.userAgent = userAgent;
         this.referrer = referrer;
     }
-    //    public static HashSet<String> connectingWebSite(String urlSite) {
-//
-//        String firstSite = urlSite;
-//        HashSet<String> setSites = new HashSet<>();
-//        String threadName = Thread.currentThread().getName();
-//        log.info("ПОТОК: " + threadName + " заходит на сайт" + urlSite);
-//
-//        try {
-//
-//            Thread.sleep(200);
-//            Document document = Jsoup.connect(urlSite).get();
-////            int httpCode = res
-//            Elements elements = document.select("a[href]");
-//            for (Element element : elements) {
-//                String href = element.attr("href");
-//                if (href.startsWith("http")) {
-//                    continue;
-//                }
-//                String s = urlSite + href;
-////                log.info("ПОТОК" + Thread.currentThread().getName() +":" + "Проверяет сайт : " + s);
-////                if (tryConnectingWebSite(s)){
-////                    setSites.add(firstSite + href);
-////                }
-//                log.info("Добавление сайта: " + s);
-//                setSites.add(firstSite + href);
-//
-//            }
-//            Thread.sleep(200);
-//
-//        } catch (IOException e) {
-//            log.error("Не удалось подключиться к сайту: " + urlSite + ". Причина: " + e.getMessage(), e);
-//        }
-//        catch (InterruptedException interruptedException) {
-//            log.error("ПОТОК : " + threadName + interruptedException.getMessage());
-//            Thread.currentThread().interrupt();
-//        }
-//        return setSites;
-//    }
-
 
 
     public  HashSet<String> connectingWebSite() {
@@ -112,11 +73,6 @@ public class ConnectionToSite {
         HashSet<String> setSites = new HashSet<>();
         String threadName = Thread.currentThread().getName();
         log.info("ПОТОК: " + threadName + " заходит на сайт " + url);
-//        Site site = new Site();
-//        site.setUrl(firstSite);
-//        site.setName(firstSite);
-//        SiteDto siteDto = IndexingService.mapToDto(site);
-//        SiteModel siteModel =  IndexingService.mapToSiteModel(siteDto);
 
         try {
             Thread.sleep(400);
@@ -189,13 +145,4 @@ public class ConnectionToSite {
         }
         return page;
     }
-
-//    public static HashSet<PageDto> tryConnectingsListWebSites(HashSet<String> sites, SiteModel siteModel){
-//        HashSet<PageDto> pageDtoHashSet = sites.stream().map(site-> {
-//            Site siteElem = new Site();
-//            siteElem.setName(site);
-//            siteElem.setUrl(site);
-//            PageDto pageDto = IndexingService.mapToDto(siteElem);
-//        }).collect(Collectors.toSet());
-//    }
 }

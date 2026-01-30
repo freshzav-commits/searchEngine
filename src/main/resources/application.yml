@@ -5,7 +5,7 @@ spring:
   datasource:
     url: jdbc:mysql://localhost:3306/search_engine
     username: root
-    password:
+    password: "!215280!Bdfy"
   jpa:
       hibernate:
           dialect: org.hibernate.dialect.MySQL8Dialect
@@ -20,36 +20,36 @@ scraper:
 indexing-settings:
   sites:
 
-    - url: https://volochek.life/
+    - url: https://volochek.life
       name: volochek.life
-    - url: http://radiomv.ru/
+    - url: http://radiomv.ru
       name: radiomv.ru
-    - url: https://ipfran.ru/
+    - url: https://ipfran.ru
       name: ipfran.ru
-    - url: https://dimonvideo.ru/
-      name: https://dimonvideo.ru/
-    - url: https://nikoartgallery.com/
-      name: nikoartgallery.com
-    - url: https://et-cetera.ru/mobile/
-      name: et-cetera.ru
-    - url: https://www.lutherancathedral.ru/
-      name: www.lutherancathedral.ru
-    - url: https://dombulgakova.ru/
-      name: dombulgakova.ru
-    - url: https://www.svetlovka.ru
-      name: www.svetlovka.ru
+    - url: https://dimonvideo.ru
+      name: https://dimonvideo.ru
+#    - url: https://nikoartgallery.com
+#      name: nikoartgallery.com
+#    - url: https://et-cetera.ru/mobile
+#      name: et-cetera.ru
+#    - url: https://www.lutherancathedral.ru
+#      name: www.lutherancathedral.ru
+#    - url: https://dombulgakova.ru
+#      name: dombulgakova.ru
+#    - url: https://www.svetlovka.ru
+#      name: www.svetlovka.ru
 
 
 
-    - url: https://www.lenta.ru
-      name: Лента.ру
+#    - url: https://www.lenta.ru
+#      name: Лента.ру
 #    - url: https://www.skillbox.ru
 #      name: Skillbox
-    - url: https://www.playback.ru
-      name: PlayBack.Ru
-    - url: https://habr.com
-      name: Example.com
-    - url: https://site-analyzer.ru
-      name: TestSite_1
+#    - url: https://www.playback.ru
+#      name: PlayBack.Ru
+#    - url: https://habr.com
+#      name: Example.com
+#    - url: https://site-analyzer.ru
+#      name: TestSite_1
 #    - url: https://benjaminhardman.com
 #      name: TestSite_2

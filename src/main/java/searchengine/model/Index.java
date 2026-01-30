@@ -19,12 +19,12 @@ public class Index {
 
     @ManyToOne(cascade = CascadeType.ALL)
     @JoinColumn(name = "page_id")
-    private Page pageId;
+    private Page page;
 
     @ManyToOne(cascade = CascadeType.ALL)
     @JoinColumn(name = "lemma_id")
-    private Lemma lemmaId;
+    private Lemma lemma;
 
-   @Column(name = "count", nullable = false)
-    private float count;
+   @Column(name = "lemma_rank", nullable = false)
+    private float lemmaRank;
 }

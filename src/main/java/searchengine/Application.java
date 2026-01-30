@@ -7,7 +7,7 @@ import searchengine.config.SitesList;
 import searchengine.services.IndexingService;
 import searchengine.siteСrawling.ConnectionToSite;
 import searchengine.siteСrawling.Node;
-import searchengine.siteСrawling.ThreadSiteCrawling;
+
 
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -20,21 +20,5 @@ public class Application {
 
     public static void main(String[] args) {
         SpringApplication.run(Application.class, args);
-
-//        HashSet<String> hashSet = ConnectionToSite.connectingWebSite("https://www.lenta.ru");
-//        System.out.println("Прошли");
-//        hashSet.stream().forEach(System.out::println);
-        String firstUrl =  "https://www.lenta.ru";
-
-//        System.out.println("Начало");
-//        Node node = new Node(firstUrl);
-//        ForkJoinPool pool = new ForkJoinPool(16);
-//        ThreadSiteCrawling generator = new ThreadSiteCrawling(node);
-//        pool.invoke(generator);
-//        System.out.println(node.toString());
-
-
-
-
     }
 }

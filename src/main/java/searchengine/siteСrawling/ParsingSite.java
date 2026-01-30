@@ -47,7 +47,7 @@ public class ParsingSite {
 
         try {
             document = Jsoup.connect(url).get();
-            Thread.sleep(200);
+            Thread.sleep(300);
             Elements elements = document.select("a[href]");
             Thread.sleep(200);
 
@@ -84,12 +84,12 @@ public class ParsingSite {
                         && !matcherDigits.find()
                         && !matcherSymbols.find()) {
                     urlListFromSite.add(href);
-                    log.info(Thread.currentThread().getName() + "Добавляем ссылку: " + "ИЗ (" + url + ")" + href);
+//                    log.info(Thread.currentThread().getName() + "Добавляем ссылку: " + "ИЗ (" + url + ")" + href);
                 }
             }
 
             } catch (Exception e) {
-                e.printStackTrace();
+                log.error("Сайт: " + url + " ERROR: " + e.getMessage());
             }
             System.out.println("Следующий");
 

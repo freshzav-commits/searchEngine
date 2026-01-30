@@ -1,5 +1,7 @@
 package searchengine.utils;
 
+import java.net.MalformedURLException;
+import java.net.URL;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -35,5 +37,31 @@ public class CheckingTheCorrectSpelling {
             return true;
         }
         return false;
+    }
+
+    public static String getBaseUrl(String urlString) {
+        try {
+            URL url = new URL(urlString);
+            return url.getProtocol() + "://" + url.getHost();
+        } catch (MalformedURLException e) {
+            e.printStackTrace();
+            return null;
+        }
+    }
+
+    public static String getPath(String urlString) {
+        try {
+            URL url = new URL(urlString);
+            String path = url.getPath();
+
+            if (path.isEmpty()) {
+                path = "/";
+            }
+
+            return path;
+        } catch (MalformedURLException e) {
+            e.printStackTrace();
+            return null;
+        }
     }
 }

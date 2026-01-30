@@ -12,4 +12,5 @@ public interface PageRepository extends JpaRepository<Page, Integer> {
 
     void deleteBySite(SiteModel site);
     boolean existsByPath(String path);
+    void deleteByPath(String Path);
 }

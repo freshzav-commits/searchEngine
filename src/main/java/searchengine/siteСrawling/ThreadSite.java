@@ -3,16 +3,17 @@ package searchengine.siteСrawling;
 import lombok.extern.slf4j.Slf4j;
 import org.jsoup.Jsoup;
 import org.jsoup.nodes.Document;
+import searchengine.PageProcessingLemmas.ProcessingLemmas;
+import searchengine.config.Site;
 import searchengine.model.Page;
 import searchengine.model.SiteModel;
-import searchengine.repository.PageRepository;
-import searchengine.repository.SiteRepository;
+import searchengine.repository.*;
 import searchengine.services.IndexingService;
+
 
 import java.time.LocalDateTime;
 import java.util.*;
-import java.util.concurrent.ConcurrentHashMap;
-import java.util.concurrent.ConcurrentSkipListSet;
+
 import java.util.concurrent.RecursiveTask;
 import java.util.stream.Collectors;
 
@@ -24,16 +25,20 @@ public class ThreadSite extends RecursiveTask<Node> {
     List<ThreadSite> taskList = new ArrayList<>();
     private final PageRepository pageRepository;
     private final SiteRepository siteRepository;
+    private final RepositoryComponent repositoryComponent;
     private Set<String> visited;
     private String firstUrl;
+    private final ProcessingLemmas processingLemmas;
 
 
-    public ThreadSite(Node node, PageRepository pageRepository, SiteRepository siteRepository, String firstUrl, Set<String> visitetCheck) {
+    public ThreadSite(Node node, RepositoryComponent repositoryComponent, String firstUrl, Set<String> visitetCheck, ProcessingLemmas processingLemmas) {
         this.thisNode = node;
-        this.pageRepository = pageRepository;
-        this.siteRepository = siteRepository;
+        this.pageRepository = repositoryComponent.getPageRepository();
+        this.siteRepository = repositoryComponent.getSiteRepository();
+        this.repositoryComponent = repositoryComponent;
         this.firstUrl = firstUrl;
         this.visited = visitetCheck;
+        this.processingLemmas = processingLemmas;
 
 
     }
@@ -49,14 +54,16 @@ public class ThreadSite extends RecursiveTask<Node> {
 
         log.info("Получено ОТ:  " + thisNode.getElement() + " Размер: " + refer.size());
 
-        synchronized (thisNode) {
-            // Проверка на деактивацию перед выполнением основной логики
+        synchronized (parsingSite) {
             if (!refer.isEmpty() && !IndexingService.deactivation) {
                 Set<Page> pathHeshSetList = parsingSite.getSetPath().stream()
                         .filter(path -> !visited.contains(thisNode.getElement() + path))
                         .map(path -> {
                             if (IndexingService.deactivation) {
-                                return null; // Прекращаем выполнение, если требуется
+                                return null;
+                            }
+                            if (siteRepository.findByUrl(path).isPresent()) {
+                                return null;
                             }
                             Page page = parsingSite.tryConnectTyPathSite(thisNode.getElement(), path);
                             page.setSite(siteRepository.getByUrl(firstUrl));
@@ -64,19 +71,20 @@ public class ThreadSite extends RecursiveTask<Node> {
                             siteModel.setDateTime(LocalDateTime.now());
                             siteRepository.save(siteModel);
                             return page;
-                        }).filter(Objects::nonNull) // Отфильтровываем null значения
+                        }).filter(Objects::nonNull)
                         .collect(Collectors.toSet());
 
                 log.info("ОТ " + thisNode.getElement() + ": Добавлено: " + pathHeshSetList.size() + " Шт страниц");
                 pageRepository.saveAll(pathHeshSetList);
+                processingLemmas.lemmaTransformationAndSaveBD(pathHeshSetList, firstUrl);
             }
         }
 
-        // Проверка на деактивацию перед запуском дочерних потоков
+
         if (thisNode.getChildren() != null && !thisNode.getChildren().isEmpty()) {
             thisNode.getChildren().forEach(child -> {
                 if (!IndexingService.deactivation) {
-                    ThreadSite threadSite = new ThreadSite(child, pageRepository, siteRepository, firstUrl, visited);
+                    ThreadSite threadSite = new ThreadSite(child, repositoryComponent, firstUrl, visited, processingLemmas);
                     threadSite.fork();
                     taskList.add(threadSite);
                 }
@@ -91,14 +99,13 @@ public class ThreadSite extends RecursiveTask<Node> {
 
             thisNode.getChildren().forEach(child -> {
                 if (!IndexingService.deactivation) {
-                    ThreadSite threadSite = new ThreadSite(child, pageRepository, siteRepository, firstUrl, visited);
+                    ThreadSite threadSite = new ThreadSite(child, repositoryComponent, firstUrl, visited, processingLemmas);
                     threadSite.fork();
                     taskList.add(threadSite);
                 }
             });
         }
 
-        // Ожидание завершения потоков, только если deactivation не активирована
         for (ThreadSite threadSite : taskList) {
             if (!IndexingService.deactivation) {
                 threadSite.join();
@@ -118,6 +125,10 @@ public class ThreadSite extends RecursiveTask<Node> {
             System.out.println("Конечная ссылка");
             return false;
         }
+    }
+
+    public Set<Page> getPathHeshSetList(Set<Page> pathHeshSetList){
+        return pathHeshSetList;
     }
 }
 
